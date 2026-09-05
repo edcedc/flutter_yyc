@@ -1,0 +1,62 @@
+name: flutter_yyc
+description: "Flutter YYC demo — MVVM login sample based on hku-aioso-app-v2."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  get: ^4.7.3
+  dio: ^5.9.2
+  # MVVM 基座（含 standard.dart / BaseController / GLoading 等）
+  common:
+    git:
+      url: https://github.com/Tangerine-TBE/flutter-base.git
+      ref: main
+
+  # 权限  https://pub.dev/packages/permission_handler
+  permission_handler: ^11.3.1
+  # 启动页 https://pub.dev/packages/flutter_native_splash
+  #  flutter_native_splash: ^2.3.6
+  # toast  https://pub-web.flutter-io.cn/packages/fluttertoast
+  fluttertoast: ^8.2.5
+  # 打印日记  https://pub-web.flutter-io.cn/packages/logger
+  logger: ^2.0.2+1
+  # 小型存储  https://pub-web.flutter-io.cn/packages/shared_preferences
+  shared_preferences: ^2.2.2
+  # WebView插件 https://github.com/flutter/packages/tree/main/packages/webview_flutter
+  webview_flutter: ^4.4.2
+  # 屏幕适配 https://github.com/OpenFlutter/flutter_screenutil/blob/master/README_CN.md
+  flutter_screenutil: ^5.9.0
+  # 下拉刷新
+  pull_to_refresh: 2.0.0
+  # 事件总线--EventBus
+  event_bus: ^2.0.1
+  #加载图片框架
+  cached_network_image: ^3.3.1
+  #查看版本  https://pub.dev/packages/package_info_plus/example
+#  package_info_plus: ^5.0.1
+  # text显示自适应 https://pub.dev/packages/auto_size_text
+  auto_size_text: ^3.0.0
+  # 扫描二维码 https://pub-web.flutter-io.cn/packages/mobile_scanner
+  mobile_scanner: ^4.0.1
+  # 查看图片 https://pub.dev/packages/photo_view
+  photo_view: ^0.15.0
+  # 选择本地文件 https://pub.dev/packages/file_picker
+  file_picker: ^8.0.0+1
+  # 拍照 https://pub.dev/packages/image_picker
+  image_picker: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/splash.png
