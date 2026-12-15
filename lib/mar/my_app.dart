@@ -10,6 +10,7 @@ import 'package:flutter_yyc/translation/language_helper.dart';
 import 'package:flutter_yyc/translation/messages.dart';
 import 'package:flutter_yyc/utils/log_utils.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// App 根组件：环境配置 + GetMaterialApp
 /// 冷启动走 UIHelper.initialRoute=/splash，不使用 kaishing MyApplication 套壳。
@@ -39,6 +40,12 @@ class MyApp extends BaseMaterialApp<BaseSampleLauncherStrategy> {
   GetMaterialApp buildApp(BuildContext context) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
         builder: (context, child) {
+          // 对齐 kaishing：全局 Refresh 默认配置
+          child = RefreshConfiguration(
+            headerBuilder: () => const MaterialClassicHeader(),
+            footerBuilder: () => const ClassicFooter(),
+            child: child ?? const SizedBox.shrink(),
+          );
           return GLoading.instance.init(context, child);
         },
         popGesture: false,

@@ -1,50 +1,54 @@
-import 'package:common/base/mvvm/view/base_empty_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_yyc/api/api.dart';
 import 'package:flutter_yyc/api/ui_helper.dart';
+import 'package:flutter_yyc/mvvm/base_title_page.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_test_api.dart';
 import 'package:get/get.dart';
 
 /// 玩 Android 接口调试页
 /// 文档：https://www.wanandroid.com/blog/show/2
-class PageTestApi extends BaseEmptyPage<ControllerTestApi> {
+class PageTestApi extends BaseTitlePage<ControllerTestApi> {
   const PageTestApi({super.key});
 
   @override
-  Widget buildContent(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xffF3F3F3),
-      appBar: AppBar(
-        title: const Text('玩 Android API'),
-        backgroundColor: Colors.white,
-        foregroundColor: Colors.black87,
-        elevation: 0.5,
-        actions: [
-          TextButton(
-            onPressed: () => UIHelper.startLogin(delay: Duration.zero),
-            child: const Text('App登录页'),
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Container(
-            width: double.infinity,
-            color: Colors.white,
-            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-            child: Text(
-              '基址：${Api.host}\n'
-              'Bean：BaseResponseBean<T> 外层 + DataBean 默认复用 + PageBean 分页\n'
-              '调用：apiLaunch(repo.xxx) → Bean；登录 Cookie 在内存',
-              style: const TextStyle(
-                fontSize: 12,
-                color: Color(0xff666666),
-                height: 1.4,
-              ),
+  String get title => '玩 Android API';
+
+  @override
+  bool get showBack => true;
+
+  @override
+  List<Widget>? buildActions(BuildContext context) => [
+        TextButton(
+          onPressed: () => UIHelper.startDemoList(delay: Duration.zero),
+          child: const Text('列表'),
+        ),
+        TextButton(
+          onPressed: () => UIHelper.startLogin(delay: Duration.zero),
+          child: const Text('登录'),
+        ),
+      ];
+
+  @override
+  Widget buildBodyContent(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          width: double.infinity,
+          color: Colors.white,
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+          child: Text(
+            '基址：${Api.host}\n'
+            'Bean：BaseResponseBean<T> 外层 + DataBean 默认复用 + PageBean 分页\n'
+            '调用：apiLaunch(repo.xxx) → Bean；登录 Cookie 在内存',
+            style: const TextStyle(
+              fontSize: 12,
+              color: Color(0xff666666),
+              height: 1.4,
             ),
           ),
-          Expanded(
-            child: ListView(
+        ),
+        Expanded(
+          child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
                 _section('1. 首页', [
@@ -138,7 +142,6 @@ class PageTestApi extends BaseEmptyPage<ControllerTestApi> {
             ),
           ),
         ],
-      ),
     );
   }
 

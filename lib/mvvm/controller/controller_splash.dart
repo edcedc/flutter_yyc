@@ -62,7 +62,7 @@ class ControllerSplash extends BaseController {
     if (token.isNotEmpty) {
       BuildConfig.token = token;
     }
-    LogUtils.e('splash → test api page (skip login)');
-    UIHelper.startTest();
+    LogUtils.e('splash → demo list page');
+    UIHelper.startDemoList();
   }
 }

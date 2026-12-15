@@ -1,10 +1,12 @@
 import 'package:common/base/route/a_route.dart';
 import 'package:flutter_yyc/mvvm/repository/login_repo.dart';
 import 'package:flutter_yyc/mvvm/repository/wan_android_repo.dart';
+import 'package:flutter_yyc/mvvm/controller/controller_demo_list.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_login.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_main.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_splash.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_test_api.dart';
+import 'package:flutter_yyc/mvvm/page/page_demo_list.dart';
 import 'package:flutter_yyc/mvvm/page/page_main.dart';
 import 'package:flutter_yyc/mvvm/page/page_splash.dart';
 import 'package:flutter_yyc/mvvm/page/page_test_api.dart';
@@ -19,6 +21,7 @@ class UIHelper extends ARoute {
   static const String _login = '/login';
   static const String _main = '/main';
   static const String _test = '/test';
+  static const String _demoList = '/demo_list';
 
   @override
   List<GetPage> getPages() => [
@@ -55,6 +58,13 @@ class UIHelper extends ARoute {
             Get.lazyPut(() => ControllerTestApi());
           }),
         ),
+        GetPage(
+          name: _demoList,
+          page: () => const PageDemoList(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => ControllerDemoList());
+          }),
+        ),
       ];
 
   @override
@@ -63,9 +73,6 @@ class UIHelper extends ARoute {
   @override
   String? loginRoute = _login;
 
-  // ---------- 跳转 ----------
-
-  /// 登录（清空栈，默认延迟 1s）
   static void startLogin({Duration delay = const Duration(seconds: 1)}) {
     TokenManager.clear();
     Future.delayed(delay, () {
@@ -73,17 +80,22 @@ class UIHelper extends ARoute {
     });
   }
 
-  /// 主页（清空栈，默认延迟 1s）
   static void startMain({Duration delay = const Duration(seconds: 1)}) {
     Future.delayed(delay, () {
       Get.offAllNamed(_main);
     });
   }
 
-  /// 接口调试页
   static void startTest({Duration delay = Duration.zero}) {
     Future.delayed(delay, () {
       Get.offAllNamed(_test);
+    });
+  }
+
+  /// 列表示例（TitleBar + 原生下拉刷新）
+  static void startDemoList({Duration delay = Duration.zero}) {
+    Future.delayed(delay, () {
+      Get.offAllNamed(_demoList);
     });
   }
 
