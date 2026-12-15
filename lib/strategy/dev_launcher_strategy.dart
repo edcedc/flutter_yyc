@@ -1,13 +1,19 @@
+import 'package:flutter_yyc/api/api.dart';
+
 import 'base_sample_launcher_strategy.dart';
 
-/// Dev 开发环境启动参数
-/// 演示接口：https://httpbin.org （无需鉴权，稳定返回 200）
+/// 启动参数（host 统一取自 [Api.host]）
 class DevLauncherStrategy extends BaseSampleLauncherStrategy {
+  DevLauncherStrategy() {
+    isDebug = true;
+  }
+
+  /// common 的 ALauncherStrategy 要求实现；业务侧未使用
   @override
   String get envName => 'dev';
 
   @override
-  String get host => 'https://httpbin.org/';
+  String get host => Api.host;
 
   @override
   String proxy = '';

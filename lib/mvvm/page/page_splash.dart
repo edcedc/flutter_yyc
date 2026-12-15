@@ -7,6 +7,9 @@ class PageSplash extends BaseEmptyPage<ControllerSplash> {
 
   @override
   Widget buildContent(BuildContext context) {
+    // 触达 controller，保证 GetX onReady 执行
+    // ignore: unnecessary_statements
+    controller;
     return Scaffold(
       body: SizedBox.expand(
         child: Image.asset(

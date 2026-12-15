@@ -11,16 +11,11 @@ import 'package:get/get.dart';
 class ControllerLogin extends BaseController {
   final loginRepo = Get.find<LoginRepo>();
 
-  final emailController = TextEditingController(
-    text: 'demo@yyc.com',
-  );
-  final passwordController = TextEditingController(
-    text: '123456',
-  );
+  final usernameController = TextEditingController();
+  final passwordController = TextEditingController();
 
   bool _loginInFlight = false;
 
-  /// 页面接口加载：给 FutureContainer 用，关闭全局 loading
   Future<RspPageProbe> loadPageProbe() async {
     final response = await apiLaunch(
       loginRepo.pageProbe,
@@ -32,29 +27,30 @@ class ControllerLogin extends BaseController {
     return response;
   }
 
-  /// 不调接口、不 Loading，直接进主页
   void goMainDirect() {
     UIHelper.startMain(delay: Duration.zero);
   }
 
-  /// 手动加载：apiLaunch 默认 enableLoading=true → GLoading / EasyLoading
   void onLogin() async {
     if (_loginInFlight) return;
-    final email = emailController.text.trim();
+    final username = usernameController.text.trim();
     final password = passwordController.text.trim();
-    if (email.isEmpty || password.isEmpty) {
+    if (username.isEmpty || password.isEmpty) {
       showToast(Globalization.emailPasswordEmpty.tr);
       return;
     }
 
     _loginInFlight = true;
     try {
-      final response = await apiLaunch(
-        () => loginRepo.login(email: email, password: password),
+      final user = await apiLaunch(
+        () => loginRepo.login(username: username, password: password),
         enableLoading: true,
       );
-      if (response != null && (response.token?.isNotEmpty ?? false)) {
-        TokenManager.persist(token: response.token!, userName: email);
+      if (user != null) {
+        TokenManager.persist(
+          token: user.sessionToken,
+          userName: user.username ?? username,
+        );
         showToast(Globalization.loginSuccess.tr);
         UIHelper.startMain();
       }
@@ -63,7 +59,6 @@ class ControllerLogin extends BaseController {
     }
   }
 
-  /// 纯手动 showLoading / dismiss 演示（不走 apiLaunch）
   void onManualLoadingDemo() async {
     showLoading();
     await Future<void>.delayed(const Duration(seconds: 2));
@@ -73,7 +68,7 @@ class ControllerLogin extends BaseController {
 
   @override
   void onClose() {
-    emailController.dispose();
+    usernameController.dispose();
     passwordController.dispose();
     super.onClose();
   }

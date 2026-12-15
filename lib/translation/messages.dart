@@ -27,11 +27,12 @@ class Globalization {
   static const String pageApiReady = '页面接口就绪';
   static const String loginWithManualLoading = '登录（手动全局 Loading）';
   static const String manualLoadingDemo = '仅演示手动 showLoading 2s';
-  static const String demoApiHint = '演示接口：httpbin.org（账号密码任意非空即可）';
-  static const String emailPasswordEmpty = '请输入邮箱和密码';
+  static const String demoApiHint = '玩 Android：需在 wanandroid.com 注册账号';
+  static const String emailPasswordEmpty = '请输入用户名和密码';
   static const String loginSuccess = '登录成功';
   static const String pageLoadFailed = '页面数据加载失败';
   static const String manualLoadingClosed = '手动 Loading 已关闭';
+  static const String skipLogin = '跳过登录，直接进主页';
 }
 
 class Messages extends Translations {
@@ -59,11 +60,12 @@ class Messages extends Translations {
           Globalization.loginWithManualLoading: 'Login (manual global Loading)',
           Globalization.manualLoadingDemo: 'Demo manual showLoading 2s',
           Globalization.demoApiHint:
-              'Demo API: httpbin.org (any non-empty account/password)',
-          Globalization.emailPasswordEmpty: 'Please enter email and password',
+              'WanAndroid: register at wanandroid.com first',
+          Globalization.emailPasswordEmpty: 'Please enter username and password',
           Globalization.loginSuccess: 'Login successful',
           Globalization.pageLoadFailed: 'Failed to load page data',
           Globalization.manualLoadingClosed: 'Manual Loading dismissed',
+          Globalization.skipLogin: 'Skip login, go to main',
         },
         'zh_CN': {
           Globalization.appName: 'flutter_yyc',
@@ -86,11 +88,12 @@ class Messages extends Translations {
           Globalization.pageApiReady: '页面接口就绪',
           Globalization.loginWithManualLoading: '登录（手动全局 Loading）',
           Globalization.manualLoadingDemo: '仅演示手动 showLoading 2s',
-          Globalization.demoApiHint: '演示接口：httpbin.org（账号密码任意非空即可）',
-          Globalization.emailPasswordEmpty: '请输入邮箱和密码',
+          Globalization.demoApiHint: '玩 Android：需在 wanandroid.com 注册账号',
+          Globalization.emailPasswordEmpty: '请输入用户名和密码',
           Globalization.loginSuccess: '登录成功',
           Globalization.pageLoadFailed: '页面数据加载失败',
           Globalization.manualLoadingClosed: '手动 Loading 已关闭',
+          Globalization.skipLogin: '跳过登录，直接进主页',
         },
         'zh_HK': {
           Globalization.appName: 'flutter_yyc',
@@ -113,11 +116,12 @@ class Messages extends Translations {
           Globalization.pageApiReady: '頁面接口就緒',
           Globalization.loginWithManualLoading: '登入（手動全局 Loading）',
           Globalization.manualLoadingDemo: '僅演示手動 showLoading 2s',
-          Globalization.demoApiHint: '演示接口：httpbin.org（帳號密碼任意非空即可）',
-          Globalization.emailPasswordEmpty: '請輸入電郵和密碼',
+          Globalization.demoApiHint: '玩 Android：需在 wanandroid.com 註冊帳號',
+          Globalization.emailPasswordEmpty: '請輸入用戶名和密碼',
           Globalization.loginSuccess: '登入成功',
           Globalization.pageLoadFailed: '頁面數據加載失敗',
           Globalization.manualLoadingClosed: '手動 Loading 已關閉',
+          Globalization.skipLogin: '跳過登入，直接進主頁',
         },
       };
 }

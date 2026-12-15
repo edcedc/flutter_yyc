@@ -1,8 +1,7 @@
-/// 策略模式启动后，全局存放环境变量
+/// 启动后全局运行时状态（debug / 代理 / token）
+/// 接口基址与 path 见 [Api]，不在这里重复存 host。
 class BuildConfig {
-  static String envName = '';
   static bool isDebug = false;
-  static String host = '';
   static String proxy = '';
   static String proxyPort = '';
 

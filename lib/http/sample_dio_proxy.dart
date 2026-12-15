@@ -1,26 +1,28 @@
 import 'package:common/base/mvvm/repo/dio_proxy.dart';
+import 'package:cookie_jar/cookie_jar.dart';
 import 'package:dio/dio.dart';
+import 'package:dio_cookie_manager/dio_cookie_manager.dart';
+import 'package:flutter_yyc/api/api.dart';
 import 'package:flutter_yyc/config/build_config.dart';
+import 'package:flutter_yyc/http/debug_log_interceptor.dart';
+import 'package:flutter_yyc/http/wan_android_interceptor.dart';
 
-/// Dio 代理：注入 host / 代理 / header / 拦截器
+/// 工程默认 Dio 代理：host 取自 [Api.host]，不绑死具体业务名
 class SampleDioProxy extends DioProxy {
   static SampleDioProxy? _instance;
+  static final CookieJar cookieJar = CookieJar();
 
-  factory SampleDioProxy.get() => _getInstance();
-
-  static SampleDioProxy _getInstance() {
-    return _instance ??= SampleDioProxy._init();
-  }
+  factory SampleDioProxy.get() => _instance ??= SampleDioProxy._init();
 
   SampleDioProxy._init() {
     super.install();
   }
 
   @override
-  String get host => BuildConfig.host;
+  String get host => Api.host;
 
   @override
-  set host(String value) => BuildConfig.host = value;
+  set host(String value) {}
 
   @override
   String get proxy => BuildConfig.proxy;
@@ -35,11 +37,12 @@ class SampleDioProxy extends DioProxy {
   set proxyPort(String value) => BuildConfig.proxyPort = value;
 
   @override
-  Map<String, dynamic> loadDefaultHeader() => {
-        if (BuildConfig.token.isNotEmpty)
-          'Authorization': 'Bearer ${BuildConfig.token}',
-      };
+  Map<String, dynamic> loadDefaultHeader() => {};
 
   @override
-  List<Interceptor> loadInterceptors() => [];
+  List<Interceptor> loadInterceptors() => [
+        CookieManager(cookieJar),
+        WanAndroidInterceptor(),
+        DebugLogInterceptor(),
+      ];
 }

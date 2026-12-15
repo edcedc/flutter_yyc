@@ -98,10 +98,9 @@ class PageLogin extends BaseEmptyPage<ControllerLogin> {
                   child: Column(
                     children: [
                       TextField(
-                        controller: controller.emailController,
-                        keyboardType: TextInputType.emailAddress,
+                        controller: controller.usernameController,
                         decoration: InputDecoration(
-                          labelText: Globalization.email.tr,
+                          labelText: Globalization.account.tr,
                           border: const OutlineInputBorder(),
                         ),
                       ),
@@ -119,7 +118,7 @@ class PageLogin extends BaseEmptyPage<ControllerLogin> {
                         width: double.infinity,
                         height: 48,
                         child: ElevatedButton(
-                          onPressed: controller.goMainDirect,
+                          onPressed: controller.onLogin,
                           style: ElevatedButton.styleFrom(
                             backgroundColor: Colors.black,
                             foregroundColor: Colors.white,
@@ -142,6 +141,14 @@ class PageLogin extends BaseEmptyPage<ControllerLogin> {
                             maxLines: 1,
                             minFontSize: 10,
                           ),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: controller.goMainDirect,
+                        child: AutoSizeText(
+                          Globalization.skipLogin.tr,
+                          maxLines: 1,
+                          minFontSize: 10,
                         ),
                       ),
                     ],
