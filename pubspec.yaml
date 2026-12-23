@@ -1,7 +1,7 @@
 name: flutter_yyc
 description: "Flutter YYC demo — MVVM login sample based on hku-aioso-app-v2."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ">=3.3.0 <4.0.0"

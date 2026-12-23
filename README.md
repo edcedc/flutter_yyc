@@ -1,20 +1,25 @@
 # flutter_yyc
 
-**版本：1.0.0**（`pubspec.yaml` → `version: 1.0.0+1`）
+**版本：1.1.0**（`pubspec.yaml` → `version: 1.1.0+2`）
 
-基于 [flutter-base / common](https://github.com/Tangerine-TBE/flutter-base) 的 Flutter **MVVM 脚手架 1.0**。
+基于 [flutter-base / common](https://github.com/Tangerine-TBE/flutter-base) 的 Flutter **MVVM 脚手架 1.1**。
 
 网络示例统一对接 **玩 Android（WanAndroid）开放 API**，官方文档：  
 https://www.wanandroid.com/blog/show/2  
 
 基址：`https://wanandroid.com/`（见 `lib/api/api.dart`）。
 
-适合：拉下来就能跑，看清冷启动 / 路由 / Dio / Bean / 分页 / 登录 Cookie / 上传下载进度 的完整链路，再换成自己的业务接口。
+适合：拉下来就能跑，看清冷启动 / 路由 / Dio / Bean / 分页 / 登录 Cookie / 上传下载进度 / 屏幕适配 / 文字自适应 的完整链路，再换成自己的业务接口。
 
----
-这是本人合成的一个小中型项目的Flutter开发框架，基本复制改个包名就可以使用，可以快速开发，5分钟就能摸熟流程，符合各大应用开发场景。
-ControllerSplash _goNext() 这个入口改成你实际业务入口就可以。
-也可以在UIHelper initialRoute 改成新的入口都行。
+这是本人合成的一个小中型项目的 Flutter 开发框架，基本复制改个包名就可以使用，可以快速开发，5 分钟就能摸熟流程，符合各大应用开发场景。  
+`ControllerSplash._goNext()` 改成你实际业务入口即可；也可以在 `UIHelper.initialRoute` 改成新的入口。
+
+### 1.1 相对 1.0
+
+| 项 | 说明 |
+| --- | --- |
+| `auto_size_text` | 依赖已接入；登录页等用 `AutoSizeText` 做文字自适应（防溢出） |
+| 文档 | 补充 AutoSizeText 用法；版本号升至 **1.1.0** |
 
 
 ## 环境要求
@@ -45,7 +50,7 @@ flutter run
 
 ---
 
-## 业务流程（1.0）
+## 业务流程（1.1）
 
 ```text
 main.dart
@@ -61,7 +66,7 @@ main.dart
   原生 LaunchTheme（drawable/splash）
     → PageSplash（同图 assets/images/splash.png）
     → 申请相机 / 相册权限（可拒绝后继续）
-    → 【1.0 默认】UIHelper.startTest() → PageTestApi
+    → 【1.1 默认】UIHelper.startTest() → PageTestApi
 ```
 
 ### 调用链（网络）
@@ -84,7 +89,7 @@ main.dart
 | 路由 | 页面 | 说明 |
 | --- | --- | --- |
 | `/splash` | `PageSplash` | 启动图 + 权限 + 分流 |
-| `/test` | `PageTestApi` | **玩 Android + 请求类型调试（1.0 默认落地）** |
+| `/test` | `PageTestApi` | **玩 Android + 请求类型调试（1.1 默认落地）** |
 | `/demo_list` | `PageDemoList` | TitleBar + 下拉刷新 / 上拉加载（本地模拟） |
 | `/login` | `PageLogin` | 登录 Demo（本地模拟，非玩 Android） |
 | `/main` | `PageMain` | 主页占位 |
@@ -100,7 +105,7 @@ main.dart
 
 ---
 
-## 目录与文件说明（1.0）
+## 目录与文件说明（1.1）
 
 ```text
 lib/
@@ -114,6 +119,7 @@ lib/
     build_config.dart       # 运行时：isDebug / 代理 / token（不存 host）
     save_key.dart           # SharedPreferences key（含 password）
     token_manager.dart      # 登录态读写 / clearSession / persistLogin
+    screen_adapt.dart       # ScreenUtil 设计稿尺寸（默认 375×812）
   http/
     sample_dio_proxy.dart   # 默认 Dio：Api.host + Cookie + 拦截器
     wan_android_interceptor.dart  # errorCode→code 解包
@@ -136,7 +142,7 @@ lib/
     controller/             # 与 page 一一对应
     page/
       page_splash.dart / page_test_api.dart / page_demo_list.dart
-      page_main.dart / login/page_login.dart
+      page_main.dart / login/page_login.dart  # 登录页示例 AutoSizeText
   widgets/
     app_title_bar.dart      # 可挂 buildAppBar 的 AppBar
     refresh_list_view.dart
@@ -181,7 +187,7 @@ assets:
 | 11 | 问答 | GET | `wenda/list/{page}/json`（page 从 **1**） | `PageBean` | `wenda` |
 | 15.1 | 公众号列表 | GET | `wxarticle/chapters/json` | `List<DataBean>` | `wxChapters` |
 
-### 请求类型 Demo（1.0 已补齐）
+### 请求类型 Demo（已补齐）
 
 `PageTestApi` 顶部各保留一种代表；玩 Android **无公开上传**，传输用 **httpbin**：
 
@@ -212,6 +218,59 @@ final page = await apiLaunch(() => wanAndroidRepo.articleList(page: 0));
 
 ---
 
+## 屏幕适配（flutter_screenutil）
+
+**已接入**：`MyApp` 外层包 `ScreenUtilInit`，设计稿尺寸在 `lib/config/screen_adapt.dart`（默认 **375 × 812**）。
+
+```dart
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+Container(
+  width: 100.w,   // 按设计稿宽度缩放
+  height: 48.h,   // 按设计稿高度缩放
+  padding: EdgeInsets.all(12.r),
+  child: Text('标题', style: TextStyle(fontSize: 16.sp)),
+);
+```
+
+| 写法 | 含义 |
+| --- | --- |
+| `100.w` | 宽：相对设计稿宽度 |
+| `48.h` | 高：相对设计稿高度 |
+| `16.sp` | 字号（受 `minTextAdapt` 约束） |
+| `12.r` | 圆角 / 一般等比 |
+
+改设计稿只改 `ScreenAdapt.designSize`。须在 `ScreenUtilInit` 之下使用 `.w/.sp`。
+
+---
+
+## 文字自适应（auto_size_text）— 1.1
+
+依赖：`pubspec.yaml` → `auto_size_text: ^3.0.0`  
+示例：`lib/mvvm/page/login/page_login.dart`（标题 / 副标题 / 按钮文案）。
+
+与 ScreenUtil 分工：
+
+| 方案 | 解决什么 |
+| --- | --- |
+| `.sp` / `.w` | 按设计稿整体缩放布局与字号 |
+| `AutoSizeText` | **同一布局内**文字过长时自动缩小，避免 Truncate / 溢出 |
+
+```dart
+import 'package:auto_size_text/auto_size_text.dart';
+
+AutoSizeText(
+  '很长的标题或翻译文案',
+  maxLines: 1,
+  minFontSize: 12,
+  style: TextStyle(fontSize: 18.sp), // 可与 ScreenUtil 一起用
+);
+```
+
+常用参数：`maxLines`、`minFontSize`、`overflow: TextOverflow.ellipsis`、`group`（多行同组同步缩放）。
+
+---
+
 ## 换成自己的业务
 
 1. 改 `Api.host` 与路径（或新建 Api）
@@ -219,6 +278,8 @@ final page = await apiLaunch(() => wanAndroidRepo.articleList(page: 0));
 3. `UIHelper` 注册页面；`ControllerSplash` 改分流
 4. 上传下载：把 `TransferRepo` 的 URL 换成自己的，进度回调可复用
 5. 登录：`LoginRepo` 换真接口，或继续用 `WanAndroidRepo.login`
+6. 设计稿尺寸：改 `ScreenAdapt.designSize`
+7. 易溢出文案：用 `AutoSizeText`（参考 `page_login.dart`）
 
 ---
 
@@ -235,7 +296,7 @@ final page = await apiLaunch(() => wanAndroidRepo.articleList(page: 0));
 
 ## 签名与打包
 
-版本号：`pubspec.yaml` → `version: 1.0.0+1`（`+` 前 versionName，后 versionCode）。
+版本号：`pubspec.yaml` → `version: 1.1.0+2`（`+` 前 versionName，后 versionCode）。
 
 ### Android
 
@@ -265,7 +326,7 @@ flutter build apk --release --target-platform android-arm64
 
 ---
 
-## 1.0 能力速查
+## 1.1 能力速查
 
 | 能力 | 说明 |
 | --- | --- |
@@ -273,6 +334,8 @@ flutter build apk --release --target-platform android-arm64
 | 玩 Android | `Api` + `WanAndroidRepo` + Cookie |
 | 请求类型 | GET / POST form / Upload / Download |
 | 传输进度 | `TransferRepo` + 进度条 + Log |
+| 屏幕适配 | `ScreenUtilInit` + `.w` / `.h` / `.sp`（`ScreenAdapt`） |
+| 文字自适应 | `auto_size_text` → `AutoSizeText`（登录页示例） |
 | 标题栏 / 抽屉 | `buildAppBar` / `buildDrawer` + `AppTitleBar` |
 | 下拉刷新 | `RefreshListView` |
 | 多语言 | `Messages` + `LanguageHelper` |
@@ -285,5 +348,6 @@ flutter build apk --release --target-platform android-arm64
 
 - 玩 Android API：https://www.wanandroid.com  
 - MVVM 基座：https://github.com/Tangerine-TBE/flutter-base  
+- 文字自适应：https://pub.dev/packages/auto_size_text  
 
-本仓库为 **脚手架 1.0** 学习用途；对接玩 Android 请遵守其接口使用规范。
+本仓库为 **脚手架 1.1** 学习用途；对接玩 Android 请遵守其接口使用规范。
