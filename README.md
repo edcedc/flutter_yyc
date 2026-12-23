@@ -15,7 +15,7 @@ https://www.wanandroid.com/blog/show/2
 `ControllerSplash._goNext()` 改成你实际业务入口即可；也可以在 `UIHelper.initialRoute` 改成新的入口。
 
 ### 1.1 相对 1.0
-
+    
 | 项 | 说明 |
 | --- | --- |
 | `auto_size_text` | 依赖已接入；登录页等用 `AutoSizeText` 做文字自适应（防溢出） |
@@ -222,26 +222,6 @@ final page = await apiLaunch(() => wanAndroidRepo.articleList(page: 0));
 
 **已接入**：`MyApp` 外层包 `ScreenUtilInit`，设计稿尺寸在 `lib/config/screen_adapt.dart`（默认 **375 × 812**）。
 
-```dart
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-Container(
-  width: 100.w,   // 按设计稿宽度缩放
-  height: 48.h,   // 按设计稿高度缩放
-  padding: EdgeInsets.all(12.r),
-  child: Text('标题', style: TextStyle(fontSize: 16.sp)),
-);
-```
-
-| 写法 | 含义 |
-| --- | --- |
-| `100.w` | 宽：相对设计稿宽度 |
-| `48.h` | 高：相对设计稿高度 |
-| `16.sp` | 字号（受 `minTextAdapt` 约束） |
-| `12.r` | 圆角 / 一般等比 |
-
-改设计稿只改 `ScreenAdapt.designSize`。须在 `ScreenUtilInit` 之下使用 `.w/.sp`。
-
 ---
 
 ## 文字自适应（auto_size_text）— 1.1
@@ -255,19 +235,6 @@ Container(
 | --- | --- |
 | `.sp` / `.w` | 按设计稿整体缩放布局与字号 |
 | `AutoSizeText` | **同一布局内**文字过长时自动缩小，避免 Truncate / 溢出 |
-
-```dart
-import 'package:auto_size_text/auto_size_text.dart';
-
-AutoSizeText(
-  '很长的标题或翻译文案',
-  maxLines: 1,
-  minFontSize: 12,
-  style: TextStyle(fontSize: 18.sp), // 可与 ScreenUtil 一起用
-);
-```
-
-常用参数：`maxLines`、`minFontSize`、`overflow: TextOverflow.ellipsis`、`group`（多行同组同步缩放）。
 
 ---
 
