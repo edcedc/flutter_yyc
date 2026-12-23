@@ -20,6 +20,13 @@ class AppLauncher {
         systemNavigationBarDividerColor: Color(0xFFFFFFFF),
       ),
     );
+    // 脚手架默认竖屏；业务需要横屏时再放宽
+    unawaited(
+      SystemChrome.setPreferredOrientations(const [
+        DeviceOrientation.portraitUp,
+        DeviceOrientation.portraitDown,
+      ]),
+    );
 
     unawaited(_prepareAndRun(launcherStrategy));
   }

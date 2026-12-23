@@ -1,4 +1,5 @@
 import 'package:flutter_yyc/api/ui_helper.dart';
+import 'package:flutter_yyc/config/token_manager.dart';
 import 'package:flutter_yyc/mvvm/base_controller.dart';
 import 'package:flutter_yyc/widgets/future_container.dart';
 
@@ -13,6 +14,12 @@ class ControllerMain extends BaseController {
   }
 
   void goLogin() {
-    UIHelper.startLogin(delay: Duration.zero);
+    // 退出登录：清 token + 密码，保留账号回填
+    TokenManager.logoutKeepAccount();
+    UIHelper.startLogin(
+      delay: Duration.zero,
+      clearSession: false,
+      clearCredentials: false,
+    );
   }
 }

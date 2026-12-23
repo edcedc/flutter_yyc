@@ -16,6 +16,19 @@ class ControllerLogin extends BaseController {
 
   bool _loginInFlight = false;
 
+  @override
+  void onReady() {
+    super.onReady();
+    final savedUser = TokenManager.savedUsername;
+    if (savedUser.isNotEmpty) {
+      usernameController.text = savedUser;
+    }
+    final savedPwd = TokenManager.savedPassword;
+    if (savedPwd.isNotEmpty) {
+      passwordController.text = savedPwd;
+    }
+  }
+
   Future<RspPageProbe> loadPageProbe() async {
     final response = await apiLaunch(
       loginRepo.pageProbe,
@@ -47,9 +60,10 @@ class ControllerLogin extends BaseController {
         enableLoading: true,
       );
       if (user != null) {
-        TokenManager.persist(
+        TokenManager.persistLogin(
           token: user.sessionToken,
-          userName: user.username ?? username,
+          username: user.username ?? username,
+          password: password,
         );
         showToast(Globalization.loginSuccess.tr);
         UIHelper.startMain();

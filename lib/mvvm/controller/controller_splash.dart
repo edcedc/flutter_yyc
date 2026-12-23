@@ -1,12 +1,10 @@
-import 'package:common/common/ext/standard.dart';
 import 'package:flutter_yyc/api/ui_helper.dart';
-import 'package:flutter_yyc/config/build_config.dart';
-import 'package:flutter_yyc/config/save_key.dart';
 import 'package:flutter_yyc/mvvm/base_controller.dart';
-import 'package:flutter_yyc/utils/permission_helper.dart';
 import 'package:flutter_yyc/utils/log_utils.dart';
+import 'package:flutter_yyc/utils/permission_helper.dart';
 import 'package:permission_handler/permission_handler.dart';
 
+/// 启动决策：画 splash → 权限 → PageTestApi（开发期）
 class ControllerSplash extends BaseController {
   bool _done = false;
   int _softDenyRetries = 0;
@@ -16,7 +14,7 @@ class ControllerSplash extends BaseController {
   @override
   void onReady() {
     super.onReady();
-    _setPermissions();
+    Future.delayed(const Duration(milliseconds: 400), _setPermissions);
   }
 
   Future<void> _setPermissions() async {
@@ -29,7 +27,6 @@ class ControllerSplash extends BaseController {
     );
   }
 
-  /// 普通拒绝：有限次重试，超出后继续启动，避免卡死
   void _onSoftDenied() {
     if (_done) return;
     if (_softDenyRetries < _maxSoftDenyRetries) {
@@ -41,7 +38,6 @@ class ControllerSplash extends BaseController {
     _goNext();
   }
 
-  /// 永久拒绝：打开系统设置一次，然后继续启动
   void _onPermanentDenied() {
     if (_done) return;
     if (!_openedSettings) {
@@ -55,14 +51,7 @@ class ControllerSplash extends BaseController {
   void _goNext() {
     if (_done) return;
     _done = true;
-
-    // 开发期：启动进 API Test，不走 login/main
-    final raw = SaveKey.tokenInfo.read;
-    final token = (raw ?? '').toString().trim();
-    if (token.isNotEmpty) {
-      BuildConfig.token = token;
-    }
-    LogUtils.e('splash → demo list page');
-    UIHelper.startDemoList();
+    LogUtils.e('splash → PageTestApi');
+    UIHelper.startTest(delay: Duration.zero);
   }
 }

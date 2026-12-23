@@ -28,8 +28,7 @@ dependencies:
 
   # 权限  https://pub.dev/packages/permission_handler
   permission_handler: ^11.3.1
-  # 启动页 https://pub.dev/packages/flutter_native_splash
-  #  flutter_native_splash: ^2.3.6
+  # 原生启动页用手改 drawable/styles（对齐 Pocket_App），不用 flutter_native_splash
   # toast  https://pub-web.flutter-io.cn/packages/fluttertoast
   fluttertoast: ^8.2.5
   # 打印日记  https://pub-web.flutter-io.cn/packages/logger
@@ -70,5 +69,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
+  # 目录声明只含该层文件，不含子目录；有子目录再单独加一行
   assets:
-    - assets/images/splash.png
+    - assets/
+    - assets/images/

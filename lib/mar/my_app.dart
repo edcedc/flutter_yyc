@@ -40,11 +40,17 @@ class MyApp extends BaseMaterialApp<BaseSampleLauncherStrategy> {
   GetMaterialApp buildApp(BuildContext context) => GetMaterialApp(
         debugShowCheckedModeBanner: false,
         builder: (context, child) {
+          // 对齐 kaishing BaseState：点空白处关闭软键盘
+          // 勿用 HitTestBehavior.translucent：模拟器上会抢 TextField 焦点导致无法输入
+          child = GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: child ?? const SizedBox.shrink(),
+          );
           // 对齐 kaishing：全局 Refresh 默认配置
           child = RefreshConfiguration(
             headerBuilder: () => const MaterialClassicHeader(),
             footerBuilder: () => const ClassicFooter(),
-            child: child ?? const SizedBox.shrink(),
+            child: child,
           );
           return GLoading.instance.init(context, child);
         },
@@ -54,7 +60,7 @@ class MyApp extends BaseMaterialApp<BaseSampleLauncherStrategy> {
         initialRoute: route.initialRoute,
         translations: Messages(),
         locale: LanguageHelper.currentLocale,
-        fallbackLocale: const Locale('en', 'US'),
+        fallbackLocale: const Locale('zh', 'CN'),
         defaultTransition: Transition.rightToLeftWithFade,
       );
 }

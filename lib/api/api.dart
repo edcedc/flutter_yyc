@@ -47,4 +47,11 @@ class Api {
 
   /// 15.1 公众号列表
   static const String wxChapters = 'wxarticle/chapters/json';
+
+  // ── 传输 Demo（玩 Android 无公开上传接口；用 httpbin 演示进度）──
+  /// 上传目标（POST multipart）
+  static const String demoUpload = 'https://httpbin.org/post';
+
+  /// 下载目标（约 200KB，便于看进度）
+  static const String demoDownload = 'https://httpbin.org/bytes/204800';
 }

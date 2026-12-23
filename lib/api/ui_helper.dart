@@ -1,5 +1,6 @@
 import 'package:common/base/route/a_route.dart';
 import 'package:flutter_yyc/mvvm/repository/login_repo.dart';
+import 'package:flutter_yyc/mvvm/repository/transfer_repo.dart';
 import 'package:flutter_yyc/mvvm/repository/wan_android_repo.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_demo_list.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_login.dart';
@@ -29,6 +30,9 @@ class UIHelper extends ARoute {
           name: _splash,
           page: () => const PageSplash(),
           binding: BindingsBuilder(() {
+            if (!Get.isRegistered<LoginRepo>()) {
+              Get.put(LoginRepo(), permanent: true);
+            }
             if (Get.isRegistered<ControllerSplash>()) {
               Get.delete<ControllerSplash>(force: true);
             }
@@ -39,8 +43,10 @@ class UIHelper extends ARoute {
           name: _login,
           page: () => const PageLogin(),
           binding: BindingsBuilder(() {
+            if (!Get.isRegistered<LoginRepo>()) {
+              Get.put(LoginRepo(), permanent: true);
+            }
             Get.lazyPut(() => ControllerLogin());
-            Get.lazyPut(() => LoginRepo());
           }),
         ),
         GetPage(
@@ -55,6 +61,7 @@ class UIHelper extends ARoute {
           page: () => const PageTestApi(),
           binding: BindingsBuilder(() {
             Get.lazyPut(() => WanAndroidRepo());
+            Get.lazyPut(() => TransferRepo());
             Get.lazyPut(() => ControllerTestApi());
           }),
         ),
@@ -73,9 +80,20 @@ class UIHelper extends ARoute {
   @override
   String? loginRoute = _login;
 
-  static void startLogin({Duration delay = const Duration(seconds: 1)}) {
-    TokenManager.clear();
+  static void startLogin({
+    Duration delay = const Duration(seconds: 1),
+    bool clearSession = true,
+    bool clearCredentials = false,
+  }) {
+    if (clearCredentials) {
+      TokenManager.clear();
+    } else if (clearSession) {
+      TokenManager.clearSession();
+    }
     Future.delayed(delay, () {
+      if (Get.isRegistered<ControllerLogin>()) {
+        Get.delete<ControllerLogin>(force: true);
+      }
       Get.offAllNamed(_login);
     });
   }

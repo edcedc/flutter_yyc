@@ -1,70 +1,164 @@
+import 'package:common/base/mvvm/view/base_empty_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_yyc/api/api.dart';
 import 'package:flutter_yyc/api/ui_helper.dart';
-import 'package:flutter_yyc/mvvm/base_title_page.dart';
 import 'package:flutter_yyc/mvvm/controller/controller_test_api.dart';
+import 'package:flutter_yyc/widgets/app_title_bar.dart';
 import 'package:get/get.dart';
 
-/// 玩 Android 接口调试页
+/// 玩 Android + 请求类型调试页
 /// 文档：https://www.wanandroid.com/blog/show/2
-class PageTestApi extends BaseTitlePage<ControllerTestApi> {
+class PageTestApi extends BaseEmptyPage<ControllerTestApi> {
   const PageTestApi({super.key});
 
   @override
-  String get title => '玩 Android API';
-
-  @override
-  bool get showBack => true;
-
-  @override
-  List<Widget>? buildActions(BuildContext context) => [
-        TextButton(
-          onPressed: () => UIHelper.startDemoList(delay: Duration.zero),
-          child: const Text('列表'),
-        ),
-        TextButton(
-          onPressed: () => UIHelper.startLogin(delay: Duration.zero),
-          child: const Text('登录'),
-        ),
-      ];
-
-  @override
-  Widget buildBodyContent(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          width: double.infinity,
-          color: Colors.white,
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
-          child: Text(
-            '基址：${Api.host}\n'
-            'Bean：BaseResponseBean<T> 外层 + DataBean 默认复用 + PageBean 分页\n'
-            '调用：apiLaunch(repo.xxx) → Bean；登录 Cookie 在内存',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Color(0xff666666),
-              height: 1.4,
-            ),
+  AppBar? buildAppBar() {
+    return AppTitleBar(
+      title: '玩 Android API',
+      showBack: true,
+      actions: [
+        Builder(
+          builder: (context) => IconButton(
+            icon: const Icon(Icons.menu),
+            onPressed: () => Scaffold.of(context).openDrawer(),
           ),
         ),
-        Expanded(
-          child: ListView(
+      ],
+    );
+  }
+
+  @override
+  Widget? buildDrawer(BuildContext context) {
+    return Drawer(
+      child: SafeArea(
+        child: ListView(
+          padding: EdgeInsets.zero,
+          children: [
+            const DrawerHeader(
+              decoration: BoxDecoration(color: Colors.black87),
+              child: Align(
+                alignment: Alignment.bottomLeft,
+                child: Text(
+                  '玩 Android API',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.list_alt),
+              title: const Text('列表示例'),
+              onTap: () {
+                Navigator.of(context).pop();
+                UIHelper.startDemoList(delay: Duration.zero);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.login),
+              title: const Text('登录'),
+              onTap: () {
+                Navigator.of(context).pop();
+                UIHelper.startLogin(delay: Duration.zero);
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget buildContent(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xffF3F3F3),
+      appBar: buildAppBar(),
+      drawer: buildDrawer(context),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            color: Colors.white,
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+            child: Text(
+              '基址（玩 Android）：${Api.host}\n'
+              '请求类型：GET / POST form / Upload / Download\n'
+              '上传下载进度：下方进度条 + LogUtils（控制台）\n'
+              '上传目标：${Api.demoUpload}（玩 Android 无公开上传，用 httpbin Demo）',
+              style: const TextStyle(
+                fontSize: 12,
+                color: Color(0xff666666),
+                height: 1.4,
+              ),
+            ),
+          ),
+          Obx(() {
+            if (!controller.transferring.value &&
+                controller.progress.value <= 0) {
+              return const SizedBox.shrink();
+            }
+            return Container(
+              width: double.infinity,
+              color: Colors.white,
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    controller.progressLabel.value,
+                    style: const TextStyle(fontSize: 12, color: Color(0xff333333)),
+                  ),
+                  const SizedBox(height: 6),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(4),
+                    child: LinearProgressIndicator(
+                      value: controller.progress.value <= 0
+                          ? null
+                          : controller.progress.value,
+                      minHeight: 8,
+                      backgroundColor: const Color(0xffE8E8E8),
+                      color: Colors.black87,
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+          Expanded(
+            child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                _section('1. 首页', [
-                  _btn('1.2 banner', controller.onBanner),
-                  _btn('1.1 首页文章列表', controller.onArticleList),
+                _section('请求类型 · 各保留代表', [
+                  _btn('GET · 1.2 banner', controller.onBanner),
+                  _btn('GET 分页 · 1.1 文章列表', controller.onArticleList),
+                  _btn('POST form · 7.1 搜索', controller.onSearch),
+                  TextField(
+                    controller: controller.searchController,
+                    decoration: const InputDecoration(
+                      labelText: '搜索关键词 k',
+                      border: OutlineInputBorder(),
+                      isDense: true,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _btn('UPLOAD bytes · 进度条+Log', controller.onUploadBytes),
+                  _btn('UPLOAD file · 进度条+Log', controller.onUploadFile),
+                  _btn('DOWNLOAD · 进度条+Log', controller.onDownload),
+                ]),
+                _section('玩 Android · GET 其余', [
                   _btn('1.5 置顶文章', controller.onTopArticle),
                   _btn('1.4 搜索热词', controller.onHotKey),
                   _btn('1.3 常用网站', controller.onFriend),
-                ]),
-                _section('2~4. 体系 / 导航 / 项目', [
                   _btn('2.1 体系 tree', controller.onTree),
                   _btn('3.1 导航 navi', controller.onNavi),
                   _btn('4.1 项目分类', controller.onProjectTree),
                   _btn('4.2 项目列表 cid=294', controller.onProjectList),
+                  _btn('11 问答', controller.onWenda),
+                  _btn('15.1 公众号列表', controller.onWxChapters),
                 ]),
-                _section('5~6. 登录 / 收藏（需账号）', [
+                _section('玩 Android · 登录 Cookie', [
                   TextField(
                     controller: controller.usernameController,
                     decoration: const InputDecoration(
@@ -84,23 +178,9 @@ class PageTestApi extends BaseTitlePage<ControllerTestApi> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  _btn('5.1 登录', controller.onLogin),
-                  _btn('5.3 退出', controller.onLogout),
-                  _btn('6.1 收藏列表', controller.onCollectList),
-                ]),
-                _section('7 / 11 / 15', [
-                  TextField(
-                    controller: controller.searchController,
-                    decoration: const InputDecoration(
-                      labelText: '搜索关键词 k',
-                      border: OutlineInputBorder(),
-                      isDense: true,
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  _btn('7.1 搜索', controller.onSearch),
-                  _btn('11 问答', controller.onWenda),
-                  _btn('15.1 公众号列表', controller.onWxChapters),
+                  _btn('POST · 5.1 登录', controller.onLogin),
+                  _btn('GET · 5.3 退出', controller.onLogout),
+                  _btn('GET · 6.1 收藏列表', controller.onCollectList),
                 ]),
                 const SizedBox(height: 8),
                 Obx(() {
@@ -142,6 +222,7 @@ class PageTestApi extends BaseTitlePage<ControllerTestApi> {
             ),
           ),
         ],
+      ),
     );
   }
 
